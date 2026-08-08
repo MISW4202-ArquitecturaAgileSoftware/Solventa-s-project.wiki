@@ -1,10 +1,8 @@
-#### Generalidades Del Proyecto
-* [Generalidades del proyecto](Generalidades-del-proyecto)
-* [Enunciado del proyecto](Enunciado-del-proyecto)
-* [Modelo conceptual](Modelo-conceptual)
-* [API REST](API-REST)
-* [Flujo de Trabajo](Flujo-de-trabajo)
-* [Propuestas Prototipo Página Principal](front-prototype)
-* [Evaluación](Evaluación)
+#### Visión de Arquitectura​
+* [Problema a resolver​](Problema-a-resolver​)
+* [Objetivos de los Stakeholders​](Objetivos-de-los-Stakeholders​)
+* [Riesgos identificados​](Riesgos-identificados​)
+* [Restricciones de Negocio​](Restricciones-de-Negocio​)
+* [Restricciones de Tecnología​](Restricciones-de-Tecnología​)
 * [Home](Home)
 -------
