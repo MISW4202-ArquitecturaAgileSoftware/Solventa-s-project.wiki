@@ -1,0 +1,165 @@
+# Historias de arquitectura — Disponibilidad
+
+## ASR-01 · Continuidad percibida de los journeys críticos `ENM`
+
+**Como** cliente asegurado
+**Cuando** ejecuto una operación de venta o de aviso de siniestro
+**Dado que** la plataforma opera normalmente 24/7, pero puede contener fallas internas que las pruebas no detectaron
+**Yo quiero** recibir siempre un resultado correcto, y que si ocurre una falla interna el sistema la detecte y la enmascare antes de responderme
+**Para que** pueda confiar en la póliza que contrato y en el pago que se me ofrece
+**Esto debe suceder** sin que se entregue ninguna respuesta incorrecta por cada 10.000 solicitudes atendidas
+
+---
+
+## ASR-02 · Continuidad ante pérdida de una zona de despliegue `ENM`
+
+**Como** líder de operaciones (SRE)
+**Cuando** se pierde la zona de disponibilidad donde se ejecutan instancias de los servicios críticos
+**Dado que** la plataforma opera en contingencia por falla de zona
+**Yo quiero** que el sistema detecte las instancias afectadas, las retire de la operación y redistribuya la carga hacia las instancias sanas
+**Para que** una falla de infraestructura no se convierta en una interrupción del negocio
+**Esto debe suceder** en máximo 30 segundos entre la detección y el retiro
+
+---
+
+## ASR-03 · Preservación del estado de transacciones de dinero `ENM`
+
+**Como** responsable de cobros y pagos
+**Cuando** se interrumpe abruptamente el procesamiento de un recaudo de prima o de un pago de indemnización ya confirmado
+**Dado que** la plataforma opera en contingencia por una interrupción no planificada
+**Yo quiero** que el sistema reconstruya el estado de la transacción al restablecerse y complete o revierta la operación sin aplicarla dos veces
+**Para que** pueda responder ante el cliente, ante el regulador y ante la conciliación contable
+**Esto debe suceder** sin perder ninguna transacción confirmada
+
+---
+
+## ASR-04 · Continuidad de la cotización ante caída de Open Finance `ENM`
+
+**Como** socio de distribución
+**Cuando** el proveedor de Open Finance deja de responder o supera su presupuesto de latencia
+**Dado que** la plataforma opera degradada por una dependencia externa
+**Yo quiero** que el sistema interrumpa la espera, complete la cotización con el perfil disponible en caché y deje constancia de que se emitió con datos degradados
+**Para que** no pierda la venta dentro de mi propio canal
+**Esto debe suceder** detectando la degradación en máximo 700 milisegundos
+
+---
+
+## ASR-05 · Despliegue sin indisponibilidad percibida `ENM`
+
+**Como** equipo de desarrollo y operaciones
+**Cuando** despliego una versión nueva de un servicio mientras hay tráfico productivo
+**Dado que** la plataforma opera normalmente y se despliega varias veces al día
+**Yo quiero** que el sistema continúe atendiendo solicitudes durante el despliegue y solo enrute tráfico a las instancias nuevas cuando confirmen estar sanas
+**Para que** podamos llevar cambios a producción al ritmo que exige el negocio sin negociar la disponibilidad a cambio
+**Esto debe suceder** sin rechazar ninguna solicitud sobre 10.000 durante la ventana de despliegue
+
+---
+
+## ASR-11 · Detección de un cálculo erróneo de prima `DET`
+
+**Como** director comercial
+**Cuando** el motor de cotización produce un valor de prima inconsistente con las reglas actuariales o fuera del rango válido
+**Dado que** la plataforma opera normalmente en horario pico de cotización
+**Yo quiero** que el sistema identifique que el resultado es erróneo antes de entregarlo al canal que lo solicitó
+**Para que** no vendamos a un precio que no corresponde al riesgo asumido
+**Esto debe suceder** detectando al menos el 99 % de los cálculos erróneos
+
+---
+
+## ASR-12 · Enmascaramiento del cálculo erróneo de prima `ENM`
+
+**Como** cliente asegurado
+**Cuando** solicito una cotización mientras uno de los componentes de cálculo está produciendo resultados incorrectos
+**Dado que** la plataforma opera normalmente con una falla activa en un componente de cálculo
+**Yo quiero** que el sistema resuelva cuál es el valor correcto y me responda con él, sin exponer el error ni interrumpir mi compra
+**Para que** pueda completar la compra sin enterarme de que hubo un problema
+**Esto debe suceder** añadiendo como máximo 300 milisegundos sobre el p95 del journey
+
+---
+
+## ASR-13 · Detección de un componente que deja de responder `DET`
+
+**Como** gerente de operaciones y siniestros
+**Cuando** un componente crítico del journey de siniestros deja de responder por completo
+**Dado que** la plataforma opera normalmente 24/7
+**Yo quiero** que el sistema reconozca la ausencia del componente y lo retire de la operación redistribuyendo su carga
+**Para que** el aviso de siniestro de un cliente no quede represado sin que nadie lo advierta
+**Esto debe suceder** con como máximo 1 % de solicitudes en error durante la ventana de detección
+
+---
+
+## ASR-14 · Detección de degradación progresiva del tiempo de respuesta `DET`
+
+**Como** líder de producto y crecimiento
+**Cuando** un componente comienza a responder por encima de su presupuesto de latencia sin llegar a fallar
+**Dado que** la plataforma opera normalmente bajo carga sostenida
+**Yo quiero** que el sistema reconozca esa degradación como una falla y deje de enviarle trabajo
+**Para que** la cotización embebida no pierda conversión por lentitud antes de que alguien lo advierta
+**Esto debe suceder** en máximo 5 segundos, tras 3 mediciones consecutivas por encima de 120 milisegundos
+
+---
+
+## ASR-15 · Priorización de funcionalidades en operación degradada `ENM`
+
+**Como** gerente de operaciones y siniestros
+**Cuando** una falla parcial reduce a la mitad la capacidad de procesamiento disponible
+**Dado que** la plataforma opera degradada por una falla parcial
+**Yo quiero** que el sistema preserve la capacidad para venta y siniestros difiriendo las funciones no críticas
+**Para que** la venta y el pago de siniestros sigan funcionando mientras se recupera la capacidad
+**Esto debe suceder** atendiendo al menos el 95 % de los journeys críticos dentro de su compromiso, operando al 50 % de capacidad
+
+---
+
+## ASR-16 · Reintegración controlada de un componente reparado `REI`
+
+**Como** equipo de desarrollo y operaciones
+**Cuando** un componente retirado por falla se reinicia y queda listo para volver a la operación
+**Dado que** la plataforma opera en modo de recuperación, con el componente en observación
+**Yo quiero** que el sistema lo opere con tráfico espejo en un ambiente controlado y solo lo devuelva a producción cuando su comportamiento coincida con el de los componentes sanos
+**Para que** no reintroduzcamos la misma falla que acabamos de retirar
+**Esto debe suceder** en máximo 2 minutos
+
+---
+
+## ASR-17 · Resincronización del estado tras la reintegración `REI`
+
+**Como** responsable de la operación de pólizas
+**Cuando** un componente reintegrado debe ponerse al día con las operaciones ocurridas durante su ausencia
+**Dado que** la plataforma opera en modo de recuperación con transferencia de estado
+**Yo quiero** que el sistema le transfiera el estado pendiente y solo lo habilite para atender tráfico cuando esté sincronizado
+**Para que** ninguna póliza quede con información desactualizada
+**Esto debe suceder** sin perder ninguna operación
+
+---
+
+## ASR-18 · Absorción de un pico de eventos paramétricos `ENM`
+
+**Como** gerente de siniestros
+**Cuando** un evento climático dispara un volumen masivo de eventos que activan pólizas paramétricas
+**Dado que** la plataforma opera en un pico extraordinario de 100 veces el volumen normal
+**Yo quiero** que el sistema absorba el volumen aplicando contrapresión, sin descartar eventos ni interrumpir los journeys en línea
+**Para que** podamos responder a todos los asegurados afectados y sostener la promesa del seguro paramétrico
+**Esto debe suceder** procesando al menos 1.000.000 de eventos en máximo 10 minutos
+
+---
+
+## ASR-19 · Aviso de siniestro sin conectividad `ENM`
+
+**Como** cliente asegurado desde la aplicación móvil
+**Cuando** registro un aviso de siniestro con evidencia fotográfica y no tengo conexión a la red
+**Dado que** la plataforma opera sin conectividad y con reconexión posterior
+**Yo quiero** que el sistema conserve mi aviso y lo incorpore a la operación al restablecerse la conexión, sin perderlo ni duplicarlo
+**Para que** no dependa de la red justo cuando más necesito el seguro
+**Esto debe suceder** sincronizando el 100 % de los avisos en máximo 60 segundos tras la reconexión
+
+---
+
+## ASR-20 · Retiro preventivo de un componente con falla anticipada `PRE`
+
+**Como** líder de operaciones (SRE)
+**Cuando** el histórico de un componente presenta una secuencia de eventos asociada a fallas anteriores
+**Dado que** la plataforma opera normalmente con vigilancia predictiva
+**Yo quiero** que el sistema retire el componente y lo sustituya antes de que la falla se materialice frente a un usuario
+**Para que** podamos resolverla en una ventana controlada y no durante la operación de un cliente
+**Esto debe suceder** en máximo 30 segundos tras la alerta
+
