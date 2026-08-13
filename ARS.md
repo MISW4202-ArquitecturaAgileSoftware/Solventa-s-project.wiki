@@ -1,87 +1,26 @@
 # Backlog inicial de ASR
 
-
 ---
 
-## Glosario de abreviaturas
-
-| Atributo de calidad |
-|---|
-| **DIS** — Disponibilidad |
-| **SEG** — Seguridad | 
----
-
-## 1. Backlog inicial de 10 ASR
-
-### 1.1 Escenario de calidad
-
-| ASR | AC | Nombre | Fuente | Estímulo | Ambiente | Artefacto | Respuesta | Medida |
+| ASR | Act. | Nombre | Fuente | Estímulo | Modo de operación | Artefacto | Respuesta | Medida |
 |:---:|:---:|---|---|---|---|---|---|---|
-| **ASR-01** | DIS | Disponibilidad de journeys críticos | Cliente asegurado | Solicita utilizar un journey crítico | Operación normal 24/7 | Journeys de venta y siniestros | Mantener disponibles los journeys críticos | Disponibilidad mensual **≥ 99,97 %** |
-| **ASR-02** | DIS | Recuperación ante falla de zona | Infraestructura cloud | Falla una zona de disponibilidad | Operación con falla de zona | Servicios críticos | Recuperar o continuar la operación desde infraestructura disponible | **RTO ≤ 10 minutos** |
-| **ASR-03** | DIS | Preservación de datos ante falla de zona | Infraestructura cloud | Falla una zona de disponibilidad | Operación con falla de zona | Datos de los servicios críticos | Preservar el estado reciente de los datos | **RPO ≤ 30 segundos** |
-| **ASR-04** | DIS | Continuidad ante caída de Open Finance | Open Finance | Open Finance deja de estar disponible | Journey de venta | Perfilamiento y venta | Continuar el journey utilizando perfil en caché o degradación controlada | Disponibilidad del journey **≥ 99,9 %** |
-| **ASR-05** | DIS | Despliegues sin interrupción | Equipo Dev/SRE | Realiza un despliegue | Producción; varios despliegues al día | Servicios desplegados | Mantener el servicio disponible durante el despliegue | **Cero downtime** |
-| **ASR-06** | SEG | Revocación de consentimiento de Open Finance | Cliente asegurado | Revoca su consentimiento | Operación normal | Gestión de consentimiento y acceso a Open Finance | Suspender el acceso derivado del consentimiento revocado | Revocación efectiva en **≤ 5 minutos** |
-| **ASR-07** | SEG | Trazabilidad de decisiones de suscripción | Actuaría | Solicita justificar un precio o decisión | Auditoría de una decisión | Decisión de suscripción | Reconstruir la decisión con sus datos, reglas y evidencia asociada | **100 %** de las decisiones de suscripción trazables y reconstruibles |
-| **ASR-08** | SEG | Detección y bloqueo de ataques a APIs | Actor malicioso | Ataca una API | Operación en línea | APIs de Solventa | Detectar y bloquear el patrón anómalo | Detección y bloqueo en **≤ 1 segundo** |
-| **ASR-09** | SEG | Protección de datos sensibles en tránsito | Componente que transmite información | Transmite datos personales o financieros sensibles | Operación normal | Comunicación de datos sensibles | Proteger la comunicación mediante cifrado | **Cifrado en tránsito** |
-| **ASR-10** | SEG | Autorización por alcance para socios | Socio de distribución | Consume una API de Solventa | Operación normal | APIs para socios | Permitir únicamente operaciones incluidas en el alcance autorizado y rechazar las demás | **Autorización por alcance verificable** |
-
-### 1.2 Historia y significancia arquitectónica
-
-| ASR | AC | Historia | Significancia arquitectónica |
-|:---:|:---:|---|---|
-| **ASR-01** | DIS | Como cliente asegurado, quiero poder utilizar los journeys críticos de venta y siniestros de manera continua para realizar mis operaciones cuando las necesite. | Condiciona la redundancia, tolerancia a fallos, monitoreo y estrategia de recuperación de los servicios críticos. |
-| **ASR-02** | DIS | Como responsable de operaciones, quiero que los servicios críticos se recuperen cuando falle una zona de disponibilidad para restablecer la operación en el tiempo requerido. | Obliga a definir redundancia entre zonas, mecanismos de failover y automatización de recuperación. |
-| **ASR-03** | DIS | Como responsable de operaciones, quiero limitar la pérdida de información cuando falle una zona de disponibilidad para preservar el estado reciente del sistema. | Impacta directamente la estrategia de replicación, persistencia y recuperación de datos. |
-| **ASR-04** | DIS | Como socio de distribución, quiero que la venta continúe cuando Open Finance no esté disponible para evitar interrumpir el journey del cliente. | Exige aislamiento frente a terceros y decisiones como timeout, circuit breaker, caché y degradación controlada. |
-| **ASR-05** | DIS | Como equipo de desarrollo y operaciones, quiero desplegar nuevas versiones sin interrumpir el servicio para realizar despliegues frecuentes. | Condiciona la estrategia de despliegue, versionamiento, health checks y reversión. |
-| **ASR-06** | SEG | Como cliente asegurado, quiero que al revocar mi consentimiento de Open Finance se suspenda oportunamente el acceso a mis datos. | Influye en identidad, autorización, propagación de permisos, auditoría y manejo de consentimiento. |
-| **ASR-07** | SEG | Como responsable de cumplimiento, quiero poder reconstruir una decisión de suscripción cuando se solicite su justificación para demostrar cómo fue tomada. | Obliga a conservar evidencia, versiones de reglas, linaje de datos y registros de auditoría. |
-| **ASR-08** | SEG | Como CISO, quiero que un ataque contra las APIs sea detectado y bloqueado oportunamente para proteger la plataforma. | Condiciona controles perimetrales, detección de anomalías, rate limiting, observabilidad y continuidad ante ataques. |
-| **ASR-09** | SEG | Como CISO, quiero que los datos sensibles estén protegidos cuando sean transmitidos entre sistemas para evitar su exposición durante la comunicación. | Determina protocolos seguros, gestión de certificados y protección de comunicaciones entre clientes, servicios y terceros. |
-| **ASR-10** | SEG | Como CISO, quiero que cuando un socio consuma las APIs solo pueda realizar las operaciones correspondientes al alcance autorizado de sus credenciales. | Impacta el modelo de autorización, aislamiento entre socios, diseño del API Gateway y administración de credenciales. |
-
----
-## 2. Principio de trabajo
-
-La trazabilidad esperada durante el proyecto debería mantenerse de la siguiente manera:
-
-```mermaid
-flowchart LR
-    A[Caso Solventa] --> B[Escenario de calidad]
-    B --> C[ASR]
-    C --> D[Decisión arquitectónica]
-    D --> E[Experimento]
-    E --> F[Evidencia]
-```
-
-Por ejemplo:
-
-```mermaid
-flowchart LR
-    A[Caída de Open Finance] --> B[ASR-04]
-    B --> C["Timeout + Circuit Breaker + Caché"]
-    C --> D[Experimento Flask/Python]
-    D --> E[Simular caída del proveedor]
-    E --> F[Medir continuidad del journey]
-```
----
-
-## 3. Conclusión
-
-Los diez ASR propuestos cumplen con los criterios utilizados para considerar una historia de arquitectura bien formada:
-
-1. son trazables al caso Solventa;
-2. están relacionados directamente con los atributos de **Seguridad** y **Disponibilidad**;
-3. son arquitectónicamente significativos;
-4. mantienen un estímulo suficientemente específico;
-5. contienen una respuesta observable o medible;
-6. pueden convertirse en hipótesis para experimentos posteriores.
-
-Estos ASR constituyen una primera versión del **backlog de arquitectura** y pueden documentarse como issues en GitHub, Jira, Azure DevOps o la herramienta seleccionada por el equipo.
-
----
-
-**Fuente base:** Caso Solventa MISW4202 - Arquitecturas Ágiles de Software (2026).
+| **ASR-01** | ENM | Continuidad percibida de los journeys críticos | Cliente asegurado | Ejecuta una operación de venta o de aviso de siniestro | Operación normal 24/7 | Sistema | El sistema atiende la solicitud entregando un resultado correcto; si ocurre una falla interna, la detecta y la enmascara antes de responder | **0 respuestas incorrectas entregadas** por cada 10.000 solicitudes atendidas |
+| **ASR-02** ⚙ | ENM | Continuidad ante pérdida de una zona de despliegue | Líder de operaciones (SRE) | Se pierde la zona de disponibilidad donde se ejecutan instancias de los servicios críticos | Operación en contingencia por falla de zona | Sistema | El sistema detecta las instancias afectadas, las retira de la operación y redistribuye la carga hacia las instancias sanas | Detección y retiro **≤ 30 s**|
+| **ASR-03** | ENM | Preservación del estado de transacciones de dinero | Responsable de cobros y pagos | Se interrumpe abruptamente el procesamiento de un recaudo de prima o de un pago de indemnización ya confirmado | Operación en contingencia por interrupción no planificada | Sistema | El sistema reconstruye el estado de la transacción al restablecerse y completa o revierte la operación sin aplicarla dos veces | **0 transacciones confirmadas perdidas**|
+| **ASR-04** | ENM | Continuidad de la cotización ante caída de Open Finance | Socio de distribución | El proveedor de Open Finance deja de responder o supera su presupuesto de latencia | Operación degradada por dependencia externa | Sistema | El sistema detecta la degradación, interrumpe la espera, completa la cotización con el perfil disponible en caché y deja constancia de que se emitió con datos degradados | Detección **≤ 700 ms** |
+| **ASR-05** | ENM | Despliegue sin indisponibilidad percibida | Equipo de desarrollo y operaciones | Se despliega una versión nueva de un servicio mientras hay tráfico productivo | Operación normal con despliegue en curso | Sistema | El sistema continúa atendiendo solicitudes durante el despliegue y solo enruta tráfico a las instancias nuevas cuando confirman estar sanas | **0 solicitudes rechazadas** sobre 10.000 durante la ventana|
+| **ASR-06** | SEG | Revocación de consentimiento de Open Finance | Cliente asegurado | Revoca su consentimiento | Operación normal | Gestión de consentimiento y acceso a Open Finance | Hacer efectiva la revocación del consentimiento en un tiempo máximo de **5 minutos**. | **Tiempo de revocación efectiva (minutos) ≤ 5 min** |
+| **ASR-07** | SEG | Trazabilidad de decisiones de suscripción | Actuaría | Solicita justificar un precio o decisión | Auditoría de una decisión | Decisión de suscripción | Permitir que el **100 % de las decisiones de suscripción** puedan ser trazadas y reconstruidas. | **Porcentaje de decisiones trazables y reconstruibles = 100 %** |
+| **ASR-08** | SEG| Detección y bloqueo de ataques a APIs | Actor malicioso | Ataca una API | Operación en línea | APIs de Solventa | Detectar y bloquear el patrón anómalo en un tiempo máximo de **1 segundo**. | **Tiempo de detección y bloqueo (segundos) ≤ 1 s** |
+| **ASR-09** | SEG | Protección de datos sensibles almacenados | Servicio que persiste información sensible | Se almacenan datos personales, financieros o de pago | Operación normal | Repositorios de datos de clientes, pólizas, pagos y perfilamiento | Proteger los datos sensibles antes de almacenarlos mediante cifrado en reposo y tokenización de PII. | **100 % de repositorios con datos sensibles cifrados en reposo y 0 campos PII almacenados en claro** |
+| **ASR-10** | SEG | Minimización y linaje de datos de perfilamiento | Servicio de perfilamiento y personalización | Se usan datos de Open Finance u Open Data para perfilar un cliente | Operación normal de perfilamiento | Datos usados para perfilamiento, personalización y analítica | Usar únicamente datos necesarios para el propósito autorizado y registrar la fuente, propósito y trazabilidad de los datos utilizados. | **100 % de datos usados en perfilamiento con propósito autorizado y linaje registrado; 0 datos fuera del propósito autorizado** |
+| **ASR-11** | DET | Detección de un cálculo erróneo de prima | Director comercial | El motor de cotización produce un valor de prima inconsistente con las reglas actuariales o fuera del rango válido | Operación normal en horario pico de cotización | Sistema | El sistema identifica que el resultado es erróneo **antes** de entregarlo al canal que lo solicitó |**≥ 99 %** de los cálculos erróneos inyectados detectados;|
+| **ASR-12** | ENM | Enmascaramiento del cálculo erróneo de prima | Cliente asegurado | Solicita una cotización mientras uno de los componentes de cálculo está produciendo resultados incorrectos | Operación normal con falla activa en un componente de cálculo | Sistema | El sistema resuelve cuál es el valor correcto y responde con él, sin exponer el error ni interrumpir el journey | retardo total añadido **≤ 300 ms** sobre el p95 del journey;|
+| **ASR-13** | DET | Detección de un componente que deja de responder | Gerente de operaciones y siniestros | Un componente crítico del journey de siniestros deja de responder por completo | Operación normal 24/7 | Sistema | El sistema reconoce la ausencia del componente y lo retira de la operación redistribuyendo su carga | **≤ 1 %** de solicitudes en error durante la ventana de detección |
+| **ASR-14** | DET | Detección de degradación progresiva del tiempo de respuesta | Líder de producto y crecimiento | Un componente comienza a responder por encima de su presupuesto de latencia sin llegar a fallar | Operación normal bajo carga sostenida | Sistema | El sistema reconoce la degradación como una falla | Detección **≤ 5 s** tras 3 mediciones consecutivas por encima de 120 ms|
+| **ASR-15** | ENM | Priorización de funcionalidades en operación degradada | Gerente de operaciones y siniestros | Una falla parcial reduce a la mitad la capacidad de procesamiento disponible | Operación degradada por falla parcial | Sistema | El sistema preserva la capacidad para venta y siniestros difiriendo las funciones no críticas | **≥ 95 %** de los journeys críticos atendidos dentro de su compromiso operando al **50 %** de capacidad |
+| **ASR-16** | REI | Reintegración controlada de un componente reparado | Equipo de desarrollo y operaciones | Un componente retirado por falla se reinicia y queda listo para volver a la operación | Operación en modo de recuperación con componente en observación | Sistema | El sistema opera el componente en un ambiente controlado con tráfico espejo y solo lo devuelve a producción cuando su comportamiento coincide con el de los componentes sanos |  reintegro **≤ 2 min** |
+| **ASR-17** | REI | Resincronización del estado tras la reintegración | Responsable de operación de pólizas | Un componente reintegrado debe ponerse al día con las operaciones ocurridas durante su ausencia | Operación en modo de recuperación con transferencia de estado | Sistema | El sistema transfiere al componente el estado pendiente y solo lo habilita para atender tráfico cuando está sincronizado |  **0 operaciones perdidas**|
+| **ASR-18** | ENM | Absorción de un pico de eventos paramétricos | Gerente de siniestros | Un evento climático dispara un volumen masivo de eventos que activan pólizas paramétricas | Operación en pico extraordinario de 100× el volumen normal | Sistema | El sistema absorbe el volumen aplicando contrapresión, sin descartar eventos ni interrumpir los journeys en línea | **≥ 1.000.000 de eventos** procesados en **≤ 10 min**|
+| **ASR-19** | ENM | Aviso de siniestro sin conectividad | Cliente asegurado (canal móvil) | Registra un aviso de siniestro con evidencia fotográfica encontrándose sin conexión a la red | Operación sin conectividad y posterior reconexión | Sistema | El sistema conserva el aviso y lo incorpora a la operación al restablecerse la conexión, sin perderlo ni duplicarlo | **100 %** de avisos sincronizados **≤ 60 s** tras la reconexión;  |
+| **ASR-20** | PRE | Retiro preventivo de un componente con falla anticipada | Líder de operaciones (SRE) | El histórico de un componente presenta una secuencia de eventos asociada a fallas anteriores | Operación normal con vigilancia predictiva | Sistema | El sistema retira el componente y lo sustituye antes de que la falla se materialice frente a un usuario | Retiro **≤ 30 s** tras la alerta |
