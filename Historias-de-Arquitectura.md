@@ -58,10 +58,10 @@
 ## ASR-11 · Detección de un cálculo erróneo de prima `DET`
 
 **Como** director comercial
-**Cuando** el motor de cotización produce un valor de prima inconsistente con las reglas actuariales o fuera del rango válido
+**Cuando** el motor de cotización produce un valor de prima inconsistente
 **Dado que** la plataforma opera normalmente en horario pico de cotización
 **Yo quiero** que el sistema identifique que el resultado es erróneo antes de entregarlo al canal que lo solicitó
-**Para que** no vendamos a un precio que no corresponde al riesgo asumido
+**Para que** no vendamos a un precio que no corresponde
 **Esto debe suceder** detectando al menos el 99 % de los cálculos erróneos
 
 ---
@@ -73,7 +73,7 @@
 **Dado que** la plataforma opera normalmente con una falla activa en un componente de cálculo
 **Yo quiero** que el sistema resuelva cuál es el valor correcto y me responda con él, sin exponer el error ni interrumpir mi compra
 **Para que** pueda completar la compra sin enterarme de que hubo un problema
-**Esto debe suceder** añadiendo como máximo 300 milisegundos sobre el p95 del journey
+**Esto debe suceder** añadiendo como máximo 300 milisegundos al journey
 
 ---
 
