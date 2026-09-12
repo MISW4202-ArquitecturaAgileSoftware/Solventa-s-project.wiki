@@ -163,3 +163,135 @@
 **Para que** podamos resolverla en una ventana controlada y no durante la operación de un cliente
 **Esto debe suceder** en máximo 30 segundos tras la alerta
 
+---
+
+## ASR-21 — Aseguradora / Suplantación / Detección
+
+**Como** usuario de la aseguradora  
+**Cuando** realizo una acción mediante una sesión autenticada que presenta un comportamiento asociado a un patrón de suplantación  
+**Dado que** el sistema opera normalmente  
+**Yo quiero** que Solventa identifique la sesión como potencialmente suplantada  
+**Para que** se preserve la confidencialidad de la información sensible de los clientes y de la aseguradora  
+**Esto debe suceder** en un tiempo máximo de **200 ms desde la acción sospechosa**
+
+---
+
+## ASR-22 — Aseguradora / Suplantación / Reacción
+
+**Como** usuario de la aseguradora  
+**Cuando** una sesión asociada a mi identidad ha sido identificada como potencialmente suplantada  
+**Dado que** el sistema se encuentra atendiendo una amenaza detectada  
+**Yo quiero** que Solventa restrinja las operaciones sensibles asociadas a la sesión  
+**Para que** se preserve la confidencialidad de la información de los clientes y de la aseguradora  
+**Esto debe suceder** en un tiempo máximo de **500 ms desde la detección**
+
+---
+
+## ASR-23 — Aseguradora / Elevación de privilegios / Detección
+
+**Como** usuario de la aseguradora  
+**Cuando** intento realizar una operación sobre una función protegida  
+**Dado que** el sistema opera normalmente y mi sesión está autenticada  
+**Yo quiero** que el sistema identifique si la operación corresponde a los privilegios asignados a mi rol  
+**Para que** se preserve la integridad de las funciones y de la información del sistema  
+**Esto debe suceder** en un tiempo máximo de **200 ms desde el intento de operación**
+
+---
+
+## ASR-24 — Aseguradora / Elevación de privilegios / Reacción
+
+**Como** usuario de la aseguradora  
+**Cuando** el sistema identifica que una operación requiere privilegios superiores a los asignados a mi rol  
+**Dado que** se ha detectado un evento de seguridad  
+**Yo quiero** que Solventa mantenga únicamente los privilegios correspondientes a mi perfil autorizado y restrinja la operación  
+**Para que** se preserve la integridad de las funciones administrativas y de la información del sistema  
+**Esto debe suceder** en un tiempo máximo de **500 ms desde la detección**
+
+---
+
+## ASR-25 — Aseguradora / Alteración / Detección
+
+**Como** usuario de la aseguradora  
+**Cuando** se realiza una modificación sobre una prima, cobertura, regla de negocio o póliza  
+**Dado que** el sistema opera normalmente  
+**Yo quiero** que Solventa identifique si la información modificada corresponde a una operación válida y autorizada  
+**Para que** se preserve la integridad de la información de negocio  
+**Esto debe suceder** en un tiempo máximo de **200 ms desde que ocurre la alteración**
+
+---
+
+## ASR-26 — Aseguradora / Repudio / Integridad
+
+**Como** usuario de la aseguradora  
+**Cuando** realizo una operación sensible como aprobar una póliza, modificar una cotización o autorizar una indemnización  
+**Dado que** el sistema opera normalmente  
+**Yo quiero** que Solventa genere evidencia verificable de mi identidad y de la operación realizada  
+**Para que** se garantice la integridad y trazabilidad de la acción  
+**Esto debe suceder** en un tiempo máximo de **200 ms desde la operación**
+
+---
+
+## ASR-27 — Cliente asegurado / Suplantación / Detección
+
+**Como** cliente asegurado  
+**Cuando** realizo una acción mediante una sesión autenticada que presenta un comportamiento asociado a un patrón de suplantación  
+**Dado que** el sistema opera normalmente  
+**Yo quiero** que Solventa identifique la sesión como potencialmente suplantada  
+**Para que** se preserve la confidencialidad de mis datos y de las operaciones asociadas a mi cuenta  
+**Esto debe suceder** en un tiempo máximo de **200 ms desde la acción sospechosa**
+
+---
+
+## ASR-28 — Cliente asegurado / Suplantación / Reacción
+
+**Como** cliente asegurado  
+**Cuando** una sesión asociada a mi cuenta ha sido identificada como potencialmente suplantada  
+**Dado que** el sistema se encuentra atendiendo una amenaza detectada  
+**Yo quiero** que Solventa restrinja las operaciones sensibles asociadas a la sesión  
+**Para que** se preserve la confidencialidad de mis datos y de mis operaciones  
+**Esto debe suceder** en un tiempo máximo de **500 ms desde la detección**
+
+---
+
+## ASR-29 — Cliente asegurado / Alteración / Detección
+
+**Como** cliente asegurado  
+**Cuando** se realiza una modificación sobre la información de mi perfil, cotización o póliza  
+**Dado que** el sistema opera normalmente  
+**Yo quiero** que Solventa identifique si la información modificada corresponde a una operación válida y autorizada  
+**Para que** se preserve la integridad de mis datos  
+**Esto debe suceder** en un tiempo máximo de **200 ms desde que ocurre la alteración**
+
+---
+
+## ASR-30 — Cliente asegurado / Elevación de privilegios / Detección
+
+**Como** cliente asegurado  
+**Cuando** intento realizar una operación sobre una función protegida  
+**Dado que** el sistema opera normalmente y mi sesión está autenticada  
+**Yo quiero** que Solventa identifique si la operación corresponde a los privilegios asignados a mi rol  
+**Para que** se preserve la integridad de las funciones y de la información del sistema  
+**Esto debe suceder** en un tiempo máximo de **200 ms desde el intento de operación**
+
+---
+
+## ASR-31 — Aseguradora / Divulgación de información / Confidencialidad
+
+**Como** usuario de la aseguradora  
+**Cuando** solicito consultar información sensible de un cliente  
+**Dado que** el sistema opera normalmente y mi sesión está autenticada  
+**Yo quiero** acceder únicamente a la información correspondiente al alcance autorizado para mi rol  
+**Para que** se preserve la confidencialidad de los datos de los clientes  
+**Esto debe suceder** en un tiempo máximo de **200 ms desde la solicitud**
+
+---
+
+## ASR-32 — Cliente asegurado / Divulgación de información / Confidencialidad
+
+**Como** cliente asegurado  
+**Cuando** solicito consultar información sensible almacenada en Solventa  
+**Dado que** el sistema opera normalmente y mi sesión está autenticada  
+**Yo quiero** acceder únicamente a la información correspondiente a mi cuenta y a los recursos autorizados para mi perfil  
+**Para que** se preserve la confidencialidad de mis datos  
+**Esto debe suceder** en un tiempo máximo de **200 ms desde la solicitud**
+
