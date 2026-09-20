@@ -188,10 +188,11 @@
 ---
 
 ## ASR-23 — Empleado aseguradora / Elevación de privilegios / Integridad
-**Como** empleado del área de suscripción, cuando ejecuto una función protegida utilizando privilegios superiores a los asignados originalmente a mi rol, **Dado que** el sistema opera normalmente y mi sesión está autenticada
-**Yo quiero** que el sistema detecte la operación y revoque inmediatamente mi acceso, impidiendo que pueda ejecutar una segunda operación
-**Para que** el incidente pueda contenerse y evitar que continúe afectándose la integridad de las funciones y de la información del sistema. 
-**Esto debe suceder** en el 100 % de los eventos materializados.
+**Como** empleado del área de suscripción, cuando ejecuto una función protegida utilizando privilegios superiores a los asignados originalmente a mi rol \
+**Dado que** el sistema opera normalmente y mi sesión está autenticada \
+**Yo quiero** que el sistema detecte la operación y revoque inmediatamente mi acceso, impidiendo que pueda ejecutar una segunda operación \
+**Para que** el incidente pueda contenerse y evitar que continúe afectándose la integridad de las funciones y de la información del sistema \
+**Esto debe suceder** en el 100 % de los eventos materializados
 
 ---
 
@@ -273,11 +274,11 @@
 ---
 
 ## ASR-31 — Empleado aseguradora / Divulgación de información / Confidencialidad
-**Como** empleado del área de suscripción
-**Cuando** accedo a información sensible de un cliente que se encuentra fuera del alcance autorizado para mi rol
-**Dado que** el sistema opera normalmente y mi sesión está autenticada
-**Yo quiero** que el sistema detecte el acceso y lo revoque inmediatamente, impidiendo que pueda realizar una segunda consulta no autorizada
-**Para que** el incidente pueda contenerse y evitar que continúe la divulgación de información sensible de los clientes
+**Como** empleado del área de suscripción \
+**Cuando** accedo a información sensible de un cliente que se encuentra fuera del alcance autorizado para mi rol \
+**Dado que** el sistema opera normalmente y mi sesión está autenticada \
+**Yo quiero** que el sistema detecte el acceso y lo revoque inmediatamente, impidiendo que pueda realizar una segunda consulta no autorizada \
+**Para que** el incidente pueda contenerse y evitar que continúe la divulgación de información sensible de los clientes \
 **Esto debe suceder** en el 100 % de los eventos materializados.
 
 ---
