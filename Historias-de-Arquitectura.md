@@ -187,14 +187,11 @@
 
 ---
 
-## ASR-23 — Aseguradora / Elevación de privilegios / Detección
-
-**Como** usuario de la aseguradora  
-**Cuando** intento realizar una operación sobre una función protegida  
-**Dado que** el sistema opera normalmente y mi sesión está autenticada  
-**Yo quiero** que el sistema identifique si la operación corresponde a los privilegios asignados a mi rol  
-**Para que** se preserve la integridad de las funciones y de la información del sistema  
-**Esto debe suceder** en un tiempo máximo de **200 ms desde el intento de operación**
+## ASR-23 — Empleado aseguradora / Elevación de privilegios / Integridad
+**Como** empleado del área de suscripción, cuando ejecuto una función protegida utilizando privilegios superiores a los asignados originalmente a mi rol, **Dado que** el sistema opera normalmente y mi sesión está autenticada
+**Yo quiero** que el sistema detecte la operación y revoque inmediatamente mi acceso, impidiendo que pueda ejecutar una segunda operación
+**Para que** el incidente pueda contenerse y evitar que continúe afectándose la integridad de las funciones y de la información del sistema. 
+**Esto debe suceder** en el 100 % de los eventos materializados.
 
 ---
 
@@ -275,14 +272,13 @@
 
 ---
 
-## ASR-31 — Aseguradora / Divulgación de información / Confidencialidad
-
-**Como** usuario de la aseguradora  
-**Cuando** solicito consultar información sensible de un cliente  
-**Dado que** el sistema opera normalmente y mi sesión está autenticada  
-**Yo quiero** acceder únicamente a la información correspondiente al alcance autorizado para mi rol  
-**Para que** se preserve la confidencialidad de los datos de los clientes  
-**Esto debe suceder** en un tiempo máximo de **200 ms desde la solicitud**
+## ASR-31 — Empleado aseguradora / Divulgación de información / Confidencialidad
+**Como** empleado del área de suscripción
+**Cuando** accedo a información sensible de un cliente que se encuentra fuera del alcance autorizado para mi rol
+**Dado que** el sistema opera normalmente y mi sesión está autenticada
+**Yo quiero** que el sistema detecte el acceso y lo revoque inmediatamente, impidiendo que pueda realizar una segunda consulta no autorizada
+**Para que** el incidente pueda contenerse y evitar que continúe la divulgación de información sensible de los clientes
+**Esto debe suceder** en el 100 % de los eventos materializados.
 
 ---
 
